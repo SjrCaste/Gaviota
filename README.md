@@ -6,7 +6,7 @@ Sitio web de **gaviota helados**: **Beruti 3336** (Palermo Off) y la nueva sucur
 
 - **Inicio**: foto del salón a pantalla completa, título grande y sticker de la nueva sucursal.
 - **Sabores**: carta con filtro (Todos / De temporada / Clásicos).
-  - De temporada: Banana Split, Caramel Cheesecake, Frutilla y Naranja, Lima.
+  - De temporada: Frutilla y Sandía (vegano), Avellanas (vegano), Cheesecake, Menta Granizada, Piña Colada (vegano).
   - Clásicos: Vainilla, Pistacho, Chocolate Clásico, Chocolate Cold Brew, Dulce de Leche Clásico, Dulce de Leche Granizado, Tramontana, Sambayón.
 - **Grilla de fotos** del Instagram.
 - **Locales**: Beruti 3336 y Uriarte 1554, con horario y link a Google Maps.

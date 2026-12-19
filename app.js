@@ -2,19 +2,20 @@
 
 const FLAVORS = [
   // De temporada
-  { name: "Banana Split", group: "temporada", desc: "Crema de banana con dulce de leche y chocolate." },
-  { name: "Caramel Cheesecake", group: "temporada", desc: "Queso crema, caramelo y crumble crocante." },
-  { name: "Frutilla y Naranja", group: "temporada", desc: "Frutilla de estación con naranja exprimida." },
-  { name: "Lima", group: "temporada", desc: "Fresco, cítrico y liviano." },
+  { name: "Frutilla y Sandía", group: "temporada", vegan: true, desc: "Frutilla y sandía, fresco y frutal." },
+  { name: "Avellanas", group: "temporada", vegan: true, desc: "Avellanas, intenso y cremoso." },
+  { name: "Cheesecake", group: "temporada", desc: "Cheesecake con cerezas." },
+  { name: "Menta Granizada", group: "temporada", desc: "Menta con chocolate." },
+  { name: "Piña Colada", group: "temporada", vegan: true, desc: "Piña, coco y ron." },
   // Clásicos
-  { name: "Vainilla", group: "clasicos", desc: "Crema infusionada con vainilla." },
-  { name: "Pistacho", group: "clasicos", desc: "Pistachos tostados, intenso y apenas salado." },
-  { name: "Chocolate Clásico", group: "clasicos", desc: "Chocolate profundo y cremoso." },
-  { name: "Chocolate Cold Brew", group: "clasicos", desc: "Nuestro chocolate con café en frío." },
-  { name: "Dulce de Leche Clásico", group: "clasicos", desc: "El de siempre, bien porteño." },
-  { name: "Dulce de Leche Granizado", group: "clasicos", desc: "Dulce de leche con escamas de chocolate." },
-  { name: "Tramontana", group: "clasicos", desc: "Crema americana, dulce de leche y galletitas bañadas." },
-  { name: "Sambayón", group: "clasicos", desc: "Yemas y vino, aireado y aromático." },
+  { name: "Vainilla", group: "clasicos", desc: "Elaborado desde las vainas de vainilla." },
+  { name: "Pistacho", group: "clasicos", desc: "Elaborado con pasta de pistachos de origen San Juan." },
+  { name: "Chocolate Clásico", group: "clasicos", desc: "Chocolate al 60%." },
+  { name: "Chocolate Cold Brew", group: "clasicos", desc: "Chocolate elaborado desde la infusión de café. Contiene canela." },
+  { name: "Dulce de Leche Clásico", group: "clasicos", desc: "Clásico." },
+  { name: "Dulce de Leche Granizado", group: "clasicos", desc: "Dulce de leche con chocolate." },
+  { name: "Tramontana", group: "clasicos", desc: "Base de manteca, con sembrado de dulce de leche y bolitas de chocolate." },
+  { name: "Sambayón", group: "clasicos", desc: "Elaborado con azúcar, yemas de huevo y vino blanco." },
 ];
 
 function renderFlavors() {
@@ -26,7 +27,7 @@ function renderFlavors() {
       li.className = "flavor";
       li.innerHTML = `
         <span class="flavor-num">${String(i + 1).padStart(2, "0")}</span>
-        <span class="flavor-name">${f.name}</span>
+        <span class="flavor-name">${f.name}${f.vegan ? ' <span class="flavor-tag">Vegano</span>' : ""}</span>
         <span class="flavor-desc">${f.desc}</span>`;
       list.appendChild(li);
     });
