@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gaviota · Helados Artesanales — Beruti 3336, Palermo Off</title>
+  <meta name="description" content="Gaviota Helados Artesanales en Beruti 3336, Palermo Off. Sabores de temporada y clásicos elaborados en lotes chicos todos los días." />
+  <link rel="icon" type="image/png" href="assets/img/gaviota-icon.png" />
+
+  <!-- Tipografías editoriales y modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,400&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navegación fija estilo Rapanui / Cremolatti -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#vr-hero" class="brand-lockup" aria-label="Gaviota inicio">
+        <img src="assets/img/gaviota-icon.png" alt="Logo Gaviota" class="brand-bird" />
+        <span class="brand-pill">gaviota</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#vr-hero" class="nav-link">EL LOCAL</a>
+        <a href="#destacado" class="nav-link">DESTACADOS</a>
+        <a href="#sabores" class="nav-link">SABORES</a>
+        <a href="#historia" class="nav-link">HISTORIA</a>
+        <a href="#galeria" class="nav-link">GALERÍA</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#visitanos" class="cta-pill">BERUTI 3336</a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú móvil -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#vr-hero" class="mobile-link">EL LOCAL (3D)</a>
+      <a href="#destacado" class="mobile-link">DESTACADOS</a>
+      <a href="#sabores" class="mobile-link">SABORES</a>
+      <a href="#historia" class="mobile-link">HISTORIA</a>
+      <a href="#galeria" class="mobile-link">GALERÍA IG</a>
+      <a href="#visitanos" class="mobile-link">BERUTI 3336 · PALERMO</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       SECCIÓN 1: BANNER HERO 3D / REALIDAD VIRTUAL AL LOCAL
+       ========================================================= -->
+  <section id="vr-hero" class="vr-runway" aria-label="Recorrido virtual de entrada al local Gaviota">
+    <div class="vr-sticky-viewport" id="vr-viewport">
+      <!-- Partículas de luz cálida / ambiente Palermo -->
+      <canvas id="vr-particles" class="vr-particles" aria-hidden="true"></canvas>
+
+      <!-- Escena 3D con perspectiva real -->
+      <div class="vr-world" id="vr-world">
+        <div class="vr-camera" id="vr-camera">
+
+          <!-- CAPA -3 (Fondo): Interior real de Gaviota Palermo Off -->
+          <div class="vr-layer vr-interior-backdrop" id="vr-interior">
+            <img
+              src="assets/img/local-interior-vr.jpg"
+              alt="Interior del local Gaviota en Beruti 3336"
+              class="vr-interior-img"
+            />
+            <!-- Iluminación dinámica cálida del local -->
+            <div class="vr-interior-glow"></div>
+
+            <!-- Anotaciones espaciales dentro del local (aparecen al entrar) -->
+            <div class="spatial-callout callout-lamp" id="callout-lamp">
+              <span class="callout-dot"></span>
+              <div class="callout-card">
+                <span class="callout-tag">PALERMO OFF</span>
+                <strong>Luz cálida &amp; diseño</strong>
+                <p>Un rincón pensado para frenar y disfrutar sin apuro.</p>
+              </div>
+            </div>
+
+            <div class="spatial-callout callout-pozzetti" id="callout-pozzetti">
+              <span class="callout-dot"></span>
+              <div class="callout-card">
+                <span class="callout-tag">POZZETTI</span>
+                <strong>Lotes chicos todos los días</strong>
+                <p>Conservación a temperatura exacta para textura cremosa.</p>
+              </div>
+            </div>
+
+            <div class="spatial-callout callout-tap" id="callout-tap">
+              <span class="callout-dot"></span>
+              <div class="callout-card">
+                <span class="callout-tag">DETALLES</span>
+                <strong>Agua libre &amp; espejo</strong>
+                <p>Estación de agua filtrada y stickers de la casa.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAPA -2: Marco interior / Pasillo de transición (profundidad) -->
+          <div class="vr-layer vr-corridor-frame" aria-hidden="true">
+            <div class="corridor-wall-left"></div>
+            <div class="corridor-wall-right"></div>
+            <div class="corridor-ceiling"></div>
+            <div class="corridor-floor"></div>
+          </div>
+
+          <!-- CAPA -1: Puertas dobles de vidrio y acero con manijas turquesa (se abren en 3D) -->
+          <div class="vr-layer vr-door-assembly" id="vr-doors">
+            <div class="door-frame-top"></div>
+
+            <!-- Hoja izquierda -->
+            <div class="vr-door vr-door-left" id="vr-door-left">
+              <div class="door-glass">
+                <div class="door-glare"></div>
+              </div>
+              <div class="door-steel-border"></div>
+              <div class="door-handle door-handle-turquoise" title="Empujar para entrar"></div>
+            </div>
+
+            <!-- Hoja derecha -->
+            <div class="vr-door vr-door-right" id="vr-door-right">
+              <div class="door-glass">
+                <div class="door-glare"></div>
+              </div>
+              <div class="door-steel-border"></div>
+              <div class="door-handle door-handle-turquoise" title="Empujar para entrar"></div>
+            </div>
+          </div>
+
+          <!-- CAPA 0: Fachada exterior metálica de Gaviota (Beruti 3336) -->
+          <div class="vr-layer vr-facade" id="vr-facade">
+            <!-- Marquesina superior metálica perforada con cartel luminoso coral -->
+            <div class="facade-marquee">
+              <div class="perforated-steel"></div>
+              <div class="neon-sign-wrap">
+                <span class="gaviota-3d-sign">gaviota</span>
+              </div>
+              <div class="facade-address-plate">BERUTI 3336 · PALERMO OFF</div>
+            </div>
+
+            <!-- Columna / Vidriera izquierda con cortina vichy roja y blanca -->
+            <div class="facade-wing facade-wing-left">
+              <div class="wing-steel-frame">
+                <div class="wing-window-top">
+                  <div class="wing-poster-collage"></div>
+                </div>
+                <div class="wing-gingham-curtain" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <!-- Columna / Vidriera derecha en acero -->
+            <div class="facade-wing facade-wing-right">
+              <div class="wing-steel-frame">
+                <div class="wing-acero-panel"></div>
+                <div class="wing-hours-badge">
+                  <span>MAR – DOM</span>
+                  <strong>13:00 a 00:00</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vereda / Umbral inferior -->
+            <div class="facade-threshold"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Overlay editorial inicial (se disuelve al avanzar) -->
+      <div class="vr-hero-overlay" id="vr-hero-overlay">
+        <div class="vr-hero-badge">
+          <img src="assets/img/gaviota-icon.png" alt="" class="vr-badge-bird" />
+          <span>BERUTI 3336 · PALERMO OFF</span>
+        </div>
+        <h1 class="vr-hero-title">
+          HELADOS DE AUTOR,<br />
+          <em>HECHOS A LA VISTA.</em>
+        </h1>
+        <p class="vr-hero-sub">
+          Deslizá hacia abajo para cruzar la puerta y entrar al local.
+        </p>
+        <div class="vr-hero-ctas">
+          <button type="button" class="btn-cream" id="btn-enter-shop">
+            ENTRAR AL LOCAL ↓
+          </button>
+          <a href="#sabores" class="btn-ghost-light">VER SABORES</a>
+        </div>
+      </div>
+
+      <!-- Mensaje de bienvenida al completar la inmersión dentro del local -->
+      <div class="vr-inside-welcome" id="vr-inside-welcome">
+        <span class="inside-kicker">YA ESTÁS ADENTRO · BERUTI 3336</span>
+        <h2>Elegí tu sabor de hoy</h2>
+        <div class="inside-actions">
+          <a href="#sabores" class="btn-coral">EXPLORAR LA CARTA ↓</a>
+        </div>
+      </div>
+
+      <!-- HUD de navegación espacial VR -->
+      <div class="vr-hud" aria-label="Controles de recorrido virtual">
+        <div class="vr-stages">
+          <button type="button" class="vr-stage-btn is-active" data-stage="0">
+            <span class="stage-num">01</span>
+            <span class="stage-label">Fachada</span>
+          </button>
+          <div class="vr-progress-track">
+            <div class="vr-progress-fill" id="vr-progress-fill"></div>
+          </div>
+          <button type="button" class="vr-stage-btn" data-stage="0.48">
+            <span class="stage-num">02</span>
+            <span class="stage-label">Entrada</span>
+          </button>
+          <div class="vr-progress-track">
+            <div class="vr-progress-fill-2" id="vr-progress-fill-2"></div>
+          </div>
+          <button type="button" class="vr-stage-btn" data-stage="0.88">
+            <span class="stage-num">03</span>
+            <span class="stage-label">Salón</span>
+          </button>
+        </div>
+
+        <div class="vr-hud-right">
+          <button type="button" class="vr-look-toggle is-on" id="vr-look-toggle" title="Activar o desactivar seguimiento 3D con el cursor">
+            <span class="vr-dot"></span>
+            <span>VISTA VR 3D</span>
+          </button>
+          <a href="#sabores" class="vr-skip-link">Saltar al menú ↓</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 2: DESTACADOS EDITORIALES (Estilo Obrador Florida)
+       ========================================================= -->
+  <section id="destacado" class="spotlight-section">
+    <div class="spotlight-grid">
+      <!-- Lado izquierdo: Fotografía artesanal con slider -->
+      <div class="spotlight-media">
+        <div class="spotlight-slides" id="spotlight-slides">
+          <figure class="spotlight-slide is-active" data-slide="0">
+            <img src="assets/img/gelato-spotlight.jpg" alt="Pistacho tostado y dulce de leche artesanal de Gaviota" />
+          </figure>
+          <figure class="spotlight-slide" data-slide="1">
+            <img src="assets/img/ig-5-swirl.jpg" alt="Helado artesanal con veta de dulce de leche y perlas de chocolate" />
+          </figure>
+          <figure class="spotlight-slide" data-slide="2">
+            <img src="assets/img/ig-1-machine.jpg" alt="Helado recién salido de la mantecadora artesanal en Gaviota" />
+          </figure>
+        </div>
+
+        <div class="spotlight-dots" role="tablist" aria-label="Destacados de temporada">
+          <button type="button" class="s-dot is-active" data-target="0" aria-label="Slide 1"></button>
+          <button type="button" class="s-dot" data-target="1" aria-label="Slide 2"></button>
+          <button type="button" class="s-dot" data-target="2" aria-label="Slide 3"></button>
+        </div>
+      </div>
+
+      <!-- Lado derecho: Bloque tipográfico editorial coral Gaviota -->
+      <div class="spotlight-content" id="spotlight-copy">
+        <span class="spotlight-eyebrow" id="slide-eyebrow">¡No te los pierdas!</span>
+        <h2 class="spotlight-title" id="slide-title">
+          SABORES DE<br />TEMPORADA<br />&amp; CLÁSICOS
+        </h2>
+        <p class="spotlight-desc" id="slide-desc">
+          Pistacho tostado, Caramel Cheesecake, Chocolate Cold Brew con café de especialidad y fruta fresca de estación.
+        </p>
+        <div class="spotlight-actions">
+          <a href="#sabores" class="btn-editorial-white">VER TODOS LOS GUSTOS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 3: CARTA DE SABORES (Estilo Cremolatti + Gaviota)
+       ========================================================= -->
+  <section id="sabores" class="flavors-section">
+    <div class="container">
+      <header class="flavors-header">
+        <div class="flavors-nav-tabs" role="tablist" aria-label="Filtrar categorías de sabores">
+          <button type="button" class="flavor-tab is-active" data-filter="all" role="tab" aria-selected="true">
+            TODOS <span class="tab-count">12</span>
+          </button>
+          <button type="button" class="flavor-tab" data-filter="temporada" role="tab" aria-selected="false">
+            SABORES DE TEMPORADA <span class="tab-count">4</span>
+          </button>
+          <button type="button" class="flavor-tab" data-filter="clasicos" role="tab" aria-selected="false">
+            CLÁSICOS <span class="tab-count">8</span>
+          </button>
+        </div>
+
+        <div class="flavor-profile-pills" aria-label="Filtrar por perfil">
+          <button type="button" class="profile-pill is-active" data-tag="all">Todos los perfiles</button>
+          <button type="button" class="profile-pill" data-tag="cremoso">Cremosos</button>
+          <button type="button" class="profile-pill" data-tag="frutal">Frutales &amp; Cítricos</button>
+          <button type="button" class="profile-pill" data-tag="chocolate">Chocolates &amp; Café</button>
+          <button type="button" class="profile-pill" data-tag="sintacc">Sin TACC</button>
+        </div>
+      </header>
+
+      <!-- Categoría 1: Sabores de Temporada -->
+      <div class="flavor-group" data-category="temporada">
+        <div class="group-heading-wrap">
+          <span class="group-kicker">EDICIÓN LIMITADA</span>
+          <h2 class="group-title">SABORES DE TEMPORADA</h2>
+        </div>
+
+        <div class="flavors-grid" id="grid-temporada">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </div>
+
+      <!-- Categoría 2: Clásicos -->
+      <div class="flavor-group" data-category="clasicos">
+        <div class="group-heading-wrap">
+          <span class="group-kicker">DE SIEMPRE EN POZZETTI</span>
+          <h2 class="group-title">CLÁSICOS</h2>
+        </div>
+
+        <div class="flavors-grid" id="grid-clasicos">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 4: MANIFIESTO / HISTORIA (Estilo Rapanui)
+       ========================================================= -->
+  <section id="historia" class="story-section">
+    <div class="story-bg">
+      <img src="assets/img/ig-2-cones.jpg" alt="Cucuruchos artesanales Gaviota" class="story-bg-img" />
+      <div class="story-scrim"></div>
+    </div>
+    <div class="story-inner container">
+      <span class="story-tag">PALERMO OFF · BUENOS AIRES</span>
+      <h2 class="story-title">
+        ELABORAR EN LOTES CHICOS<br />ES NUESTRA FORMA DE CUIDAR CADA CUCHARADA
+      </h2>
+      <p class="story-text">
+        En Beruti 3336 trabajamos con materia prima real: frutas de estación, chocolate puro,
+        dulce de leche artesanal, café cold brew y cucuruchos horneados en el día.
+      </p>
+      <div class="story-pillars">
+        <div class="pillar">
+          <strong>01 · Mantecación diaria</strong>
+          <span>Textura sedosa recién salida de la máquina a la vista.</span>
+        </div>
+        <div class="pillar">
+          <strong>02 · Pozzetti de acero</strong>
+          <span>Temperatura estable sin contacto con el aire ni luz directa.</span>
+        </div>
+        <div class="pillar">
+          <strong>03 · Estación &amp; barrio</strong>
+          <span>Sabores que rotan con la temporada junto a nuestros clásicos.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 5: GALERÍA @GAVIOTAHELADOS (Fotos reales IG)
+       ========================================================= -->
+  <section id="galeria" class="gallery-section">
+    <div class="container">
+      <div class="gallery-header">
+        <div>
+          <span class="group-kicker">INSTAGRAM</span>
+          <h2 class="gallery-title">@gaviotahelados</h2>
+        </div>
+        <a href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">
+          SEGUINOS EN IG ↗
+        </a>
+      </div>
+
+      <div class="ig-mosaic">
+        <button type="button" class="ig-tile" data-caption="Mantecadora artesanal en pleno trabajo · Lotes frescos">
+          <img src="assets/img/ig-1-machine.jpg" alt="Helado artesanal saliendo de la mantecadora en Gaviota" loading="lazy" />
+          <span class="ig-overlay"><span>Producción diaria</span></span>
+        </button>
+
+        <button type="button" class="ig-tile" data-caption="Cucuruchos artesanales crocantes hechos en el local">
+          <img src="assets/img/ig-2-cones.jpg" alt="Cucuruchos crocantes de Gaviota" loading="lazy" />
+          <span class="ig-overlay"><span>Cucuruchos caseros</span></span>
+        </button>
+
+        <button type="button" class="ig-tile" data-caption="Nuestro salón en Beruti 3336 · Espejo, agua libre y luz cálida">
+          <img src="assets/img/ig-3-interior.jpg" alt="Interior del local Gaviota con aplique naranja y estación de agua" loading="lazy" />
+          <span class="ig-overlay"><span>El salón</span></span>
+        </button>
+
+        <button type="button" class="ig-tile" data-caption="Las cucharitas de colores de Gaviota para probar tu sabor">
+          <img src="assets/img/ig-4-spoons.jpg" alt="Cucharitas coloridas con el logo de Gaviota" loading="lazy" />
+          <span class="ig-overlay"><span>Cucharitas Gaviota</span></span>
+        </button>
+
+        <button type="button" class="ig-tile" data-caption="Crema sembrada con vetas de dulce de leche y perlas de chocolate">
+          <img src="assets/img/ig-5-swirl.jpg" alt="Helado artesanal sembrado con dulce de leche y chocolate" loading="lazy" />
+          <span class="ig-overlay"><span>Vetas artesanales</span></span>
+        </button>
+
+        <button type="button" class="ig-tile" data-caption="Nuestra entrada en Beruti 3336, Palermo Off">
+          <img src="assets/img/ig-6-fachada.jpg" alt="Fachada del local Gaviota en Beruti 3336" loading="lazy" />
+          <span class="ig-overlay"><span>Beruti 3336</span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECCIÓN 6: VISITANO / FOOTER IDENTIDAD GAVIOTA
+       ========================================================= -->
+  <footer id="visitanos" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <div class="footer-splash-logo">
+          <span class="footer-pill-wordmark">gaviota</span>
+        </div>
+        <p class="footer-address">BERUTI 3336 · PALERMO OFF</p>
+        <p class="footer-sub">Ciudad Autónoma de Buenos Aires · Argentina</p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h3>HORARIOS</h3>
+          <p>Martes a Jueves: 13:00 a 23:30</p>
+          <p>Viernes a Domingo: 13:00 a 00:30</p>
+          <p>Lunes: Cerrado por descanso</p>
+        </div>
+        <div class="footer-col">
+          <h3>CARTA</h3>
+          <a href="#sabores" data-jump="temporada">Sabores de Temporada</a>
+          <a href="#sabores" data-jump="clasicos">Clásicos de Siempre</a>
+          <a href="#vr-hero">Recorrido 3D por el local</a>
+        </div>
+        <div class="footer-col">
+          <h3>CONECTÁ</h3>
+          <a href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer">Instagram @gaviotahelados</a>
+          <a href="https://maps.google.com/?q=Beruti+3336,+Palermo,+Buenos+Aires" target="_blank" rel="noopener noreferrer">Cómo llegar (Google Maps)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 gaviota helados · Beruti 3336, Palermo Off</span>
+        <span class="footer-bird-note">
+          <img src="assets/img/gaviota-icon.png" alt="" />
+          Helado artesanal en lotes chicos
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal / Lightbox de foto o detalle de sabor -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Botón flotante de contacto rápido (estilo Obrador Florida) -->
+  <a
+    href="https://www.instagram.com/gaviotahelados/"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-ig-btn"
+    aria-label="Contactar a Gaviota por Instagram"
+    title="Escribinos en @gaviotahelados"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>

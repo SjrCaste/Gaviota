@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>gaviota helados · Beruti 3336 & Uriarte 1554</title>
+  <meta name="description" content="gaviota helados. Helado artesanal hecho a la vista en Beruti 3336 (Palermo Off) y en nuestra nueva casa de Uriarte 1554." />
+  <meta name="theme-color" content="#EE5A3B" />
+  <link rel="icon" type="image/png" href="assets/img/gaviota-icon.png" />
+  <meta property="og:title" content="gaviota helados" />
+  <meta property="og:description" content="Beruti 3336 · Uriarte 1554 — helado artesanal hecho a la vista." />
+  <meta property="og:image" content="assets/img/gaviota-splash.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300..900;1,800..900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header" id="header">
+    <a href="#inicio" class="brand" aria-label="gaviota, ir al inicio">
+      <span class="brand-bird"><img src="assets/img/gaviota-icon.png" alt="" /></span>
+      <img class="brand-wordmark" src="assets/img/wordmark.png" alt="gaviota" />
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a href="#sabores">Sabores</a>
+      <a href="#locales">Locales</a>
+      <a href="#eventos">Eventos</a>
+    </nav>
+
+    <a href="https://linktr.ee/gaviotahelados" target="_blank" rel="noopener noreferrer" class="pill pill-cream header-cta">Pedí</a>
+
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <nav class="drawer-nav" aria-label="Menú">
+      <a href="#sabores"><small>01</small>Sabores</a>
+      <a href="#locales"><small>02</small>Locales</a>
+      <a href="#eventos"><small>03</small>Eventos</a>
+    </nav>
+    <div class="drawer-foot">
+      <p>Beruti 3336 · Palermo Off<br />Uriarte 1554 · Nueva sucursal</p>
+      <p>Martes a domingo · 12:30 a 01:30 h</p>
+      <div class="drawer-actions">
+        <a href="https://linktr.ee/gaviotahelados" target="_blank" rel="noopener noreferrer" class="pill pill-cream">Pedí ↗</a>
+        <a href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer" class="pill pill-outline">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="inicio">
+      <img class="hero-img" src="assets/img/local-interior-vr.jpg" alt="El salón de gaviota en Beruti 3336" width="1344" height="756" fetchpriority="high" />
+      <div class="hero-scrim"></div>
+
+      <div class="hero-content">
+        <p class="kicker kicker-light">Helado artesanal<span class="hide-sm"> · Buenos Aires</span></p>
+        <h1 class="hero-title">Helado hecho<br />a la vista</h1>
+        <div class="hero-actions">
+          <a href="#sabores" class="pill pill-cream pill-lg">Ver sabores</a>
+          <a href="#locales" class="pill pill-outline pill-lg">Nuestros locales</a>
+        </div>
+      </div>
+
+      <a href="#locales" class="sticker" aria-label="Nueva sucursal en Uriarte 1554">
+        <span class="sticker-top">¡Nueva casa!</span>
+        <strong>Uriarte<br />1554</strong>
+      </a>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>gaviota</span><i></i><span>Beruti 3336</span><i></i><span>Uriarte 1554</span><i></i><span>nueva sucursal</span><i></i>
+        <span>gaviota</span><i></i><span>Beruti 3336</span><i></i><span>Uriarte 1554</span><i></i><span>nueva sucursal</span><i></i>
+      </div>
+    </div>
+
+    <!-- ================= SABORES ================= -->
+    <section class="sabores" id="sabores">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">La carta</p>
+          <h2 class="section-title">Sabores</h2>
+        </header>
+          <div class="tabs" role="tablist" aria-label="Filtrar sabores">
+            <button class="tab is-active" role="tab" aria-selected="true" data-filter="all">Todos</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="temporada">De temporada</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="clasicos">Clásicos</button>
+          </div>
+
+        <div class="flavor-cols">
+          <div class="flavor-group" data-group="temporada">
+            <h3 class="group-title"><span>De temporada</span><em>04</em></h3>
+            <ul class="flavor-list" id="list-temporada"></ul>
+          </div>
+          <div class="flavor-group" data-group="clasicos">
+            <h3 class="group-title"><span>Clásicos</span><em>08</em></h3>
+            <ul class="flavor-list" id="list-clasicos"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GRILLA IG ================= -->
+    <section class="feed" aria-label="Fotos de @gaviotahelados">
+      <div class="feed-grid">
+        <figure><img src="assets/img/ig-machine-crema.jpg" alt="Helado de crema saliendo de la mantecadora" loading="lazy" /></figure>
+        <figure><img src="assets/img/ig-llavero.jpg" alt="Llavero y packaging de gaviota" loading="lazy" /></figure>
+        <figure><img src="assets/img/ig-ddl-textura.jpg" alt="Textura de helado de dulce de leche" loading="lazy" /></figure>
+        <figure><img src="assets/img/ig-machine-rosa.jpg" alt="Helado de frutilla saliendo de la mantecadora" loading="lazy" /></figure>
+        <figure><img src="assets/img/ig-cucuruchos.jpg" alt="Cucuruchos apilados" loading="lazy" /></figure>
+        <figure><img src="assets/img/ig-salon.jpg" alt="Rincón del salón con aplique naranja y fuente de agua" loading="lazy" /></figure>
+      </div>
+      <a class="feed-cta pill pill-ink" href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer">@gaviotahelados ↗</a>
+    </section>
+
+    <!-- ================= LOCALES ================= -->
+    <section class="locales" id="locales">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="kicker">Dónde estamos</p>
+          <h2 class="section-title">Locales</h2>
+        </header>
+
+        <div class="local-grid">
+          <article class="local">
+            <div class="local-media">
+              <img src="assets/img/ig-6-fachada.jpg" alt="Fachada de gaviota en Beruti 3336" loading="lazy" />
+            </div>
+            <div class="local-body">
+              <p class="kicker">Palermo Off</p>
+              <h3 class="local-title">Beruti 3336</h3>
+              <p class="local-hours">Martes a domingo<br />12:30 a 01:30 h</p>
+              <a class="pill pill-ink" href="https://maps.google.com/?q=Beruti+3336,+CABA" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+            </div>
+          </article>
+
+          <article class="local local-new">
+            <div class="local-media local-media-brand">
+              <img src="assets/img/ig-poster.jpg" alt="" loading="lazy" />
+              <span class="badge-new">Nuevo</span>
+            </div>
+            <div class="local-body">
+              <p class="kicker">Nueva sucursal</p>
+              <h3 class="local-title">Uriarte 1554</h3>
+              <p class="local-hours">Martes a domingo<br />12:30 a 01:30 h</p>
+              <a class="pill pill-ink" href="https://maps.google.com/?q=Uriarte+1554,+CABA" target="_blank" rel="noopener noreferrer">Cómo llegar ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVENTOS ================= -->
+    <section class="eventos" id="eventos">
+      <div class="eventos-media">
+        <img src="assets/img/ig-ilustracion.jpg" alt="Cucurucho de gaviota sobre ilustraciones en blanco y negro" loading="lazy" />
+      </div>
+      <div class="eventos-body">
+        <p class="kicker kicker-light">Eventos</p>
+        <h2 class="section-title section-title-light">Llevamos gaviota a tu evento</h2>
+        <p class="eventos-text">
+          Cumpleaños, casamientos, lanzamientos o una tarde en la oficina.
+          Armamos la propuesta con los sabores que quieras.
+        </p>
+        <a class="pill pill-cream pill-lg" href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer">Escribinos ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer-rule"></div>
+    <img class="footer-wordmark" src="assets/img/wordmark.png" alt="gaviota" />
+    <p class="footer-address">Beruti 3336 &nbsp;–&nbsp; Palermo Off</p>
+    <p class="footer-address">Uriarte 1554 &nbsp;–&nbsp; Nueva sucursal</p>
+    <p class="footer-hours">Martes a domingo · 12:30&nbsp;a&nbsp;01:30&nbsp;h</p>
+    <a class="footer-ig" href="https://www.instagram.com/gaviotahelados/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de gaviota">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+        <circle cx="12" cy="12" r="4.2" />
+        <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" />
+      </svg>
+    </a>
+    <div class="footer-rule"></div>
+    <p class="footer-legal">© 2026 gaviota helados</p>
+  </footer>
+
+  <nav class="dock" id="dock" aria-label="Accesos rápidos">
+    <a href="#locales" class="dock-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      Locales
+    </a>
+    <a href="#sabores" class="dock-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0"/><path d="M6 10h12l-5 10.5a1.1 1.1 0 0 1-2 0L6 10Z"/></svg>
+      Sabores
+    </a>
+    <a href="https://linktr.ee/gaviotahelados" target="_blank" rel="noopener noreferrer" class="dock-cta">Pedí ↗</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
